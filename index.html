@@ -1,96 +1,100 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Money Tracker</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Portfolio</title>
+<meta name="description" content="My personal portfolio: about me, my work and how to contact me.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Money Tracker</h1>
-    <p>Your money. Your control.</p>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" id="brand">Your Name</a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme" id="themeBtn" aria-label="Switch light or dark mode">☾</button>
+</header>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Money Tracker</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
-
-<body>
-
-    <div class="container">
-
-        <header>
-            <div>
-                <div class="logo">MoneyTracker.</div>
-                <p>Welcome back! Manage your money wisely.</p>
-            </div>
-        </header>
-
-        <section class="balance-card">
-            <h3>Total Balance</h3>
-            <h1>KSh 25,000</h1>
-            <p>Your financial overview</p>
-        </section>
-
-        <section class="summary">
-
-            <div class="card">
-                <h3>Total Income</h3>
-                <h2 class="income">KSh 35,000</h2>
-            </div>
-
-            <div class="card">
-                <h3>Total Expenses</h3>
-                <h2 class="expense">KSh 10,000</h2>
-            </div>
-
-        </section>
-
-        <section class="transactions">
-
-            <h2>Recent Transactions</h2>
-
-            <div class="transaction">
-                <div>
-                    <strong>Shopping</strong>
-                    <p>Groceries</p>
-                </div>
-                <strong class="expense">- KSh 3,000</strong>
-            </div>
-
-            <div class="transaction">
-                <div>
-                    <strong>Salary</strong>
-                    <p>Monthly income</p>
-                </div>
-                <strong class="income">+ KSh 35,000</strong>
-            </div>
-
-            <div class="transaction">
-                <div>
-                    <strong>Transport</strong>
-                    <p>Travel expenses</p>
-                </div>
-                <strong class="expense">- KSh 2,000</strong>
-            </div>
-
-        </section>
-
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="hello">Hello, I'm</p>
+    <h1 id="heroName">Your Name</h1>
+    <p class="role">I am a <span id="typed"></span><span class="cursor">|</span></p>
+    <p class="intro" id="heroIntro">A short sentence about what you do and who you help.</p>
+    <div class="cta">
+      <a class="btn main" href="#work">View my work</a>
+      <a class="btn" href="#contact">Contact me</a>
     </div>
+  </div>
+  <!-- YOUR PHOTO: set the path in script.js (CONFIG.photo) -->
+  <div class="hero-photo">
+    <img id="profileImg" alt="Portrait of me" src="">
+    <div class="photo-fallback" id="photoFallback">Add your photo<br><small>CONFIG.photo in script.js</small></div>
+  </div>
+</section>
+<section id="about" class="section">
+  <div class="wrap reveal">
+    <h2>About me</h2>
+    <div class="about-grid">
+      <p id="aboutText">I am Caleb and am a web developer/designer.</p>
+      <div class="facts" id="facts"></div>
+    </div>
+  </div>
+</section>
 
-    <script src="script.js"></script>
+<!-- WORK -->
+<section id="work" class="section alt">
+  <div class="wrap">
+    <h2 class="reveal">Web Development</h2>
+    <div class="filters reveal" id="filters"></div>
+    <div class="projects" id="projects"></div>
+  </div>
+</section>
 
-</body>
-</html>
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="wrap reveal">
+    <h2>My skill is that I can develop and test websites</h2>
+    <div class="skills" id="skillList"></div>
+  </div>
+</section>
 
+<!-- CONTACT -->
+<section id="contact" class="section contact">
+  <div class="wrap reveal">
+    <h2>Let's work together</h2>
+    <p class="contact-lead">Send me a message and I will reply as soon as I can.</p>
+    <div class="contact-grid">
+      <ul class="contact-list" id="contactList"></ul>
+      <form id="form">
+        <label>Name <input name="name" required autocomplete="" value=""></label>
+        <label>Email <input name="email" type="email" required autocomplete="" value=""></label>
+        <label>Message <textarea name="message" rows="4" required></textarea></label>
+        <button class="btn main" type="submit">Send message</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
 
-    <script src="script.js"></script>
+<footer>© <span id="year"></span> <span id="footName">Caleb Rono</span></footer>
+
+<!-- Image viewer -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Project viewer">
+  <button class="close" aria-label="Close">×</button>
+  <img alt="">
+  <p id="lbCaption"></p>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>

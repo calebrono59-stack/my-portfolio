@@ -1,180 +1,166 @@
-// ---------- HELPERS ----------
-function generateId() {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+/* ===========================================================
+   EDIT THIS PART ONLY: your name, photos, projects, skills
+   =========================================================== */
+const CONFIG = {
+  name: "Caleb Rono",
+  roles: [ "Designer", "Web Developer"],   // words that type out in the hero
+  intro: "I develop websitess and design them.",
+  photo: "profile.jpeg",                       // YOUR PHOTO, e.g. "photos/me.jpg"
+  about: "I am Caleb and i am able to do more on tech but specialized in web development.",
+  contact: {
+    phone: "+254724249160",
+    email: "calebrono59@gmail.com",
+    whatsapp: "+254724249160",    
+  }
+};
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// Basic text
+$("#brand").textContent = CONFIG.name;
+$("#heroName").textContent = CONFIG.name;
+$("#footName").textContent = CONFIG.name;
+$("#heroIntro").textContent = CONFIG.intro;
+$("#aboutText").textContent = CONFIG.about;
+$("#year").textContent = new Date().getFullYear();
+document.title = CONFIG.name + " | Portfolio";
+
+// Profile photo
+const img = $("#profileImg"), photoBox = $(".hero-photo");
+if (CONFIG.photo) {
+  img.src = CONFIG.photo;
+  img.onload = () => photoBox.classList.add("has-img");
+  img.onerror = () => { $("#photoFallback").innerHTML = "Photo not found:<br>" + CONFIG.photo; };
+} else {
+  img.removeAttribute("src");
 }
 
-function loadTransactions() {
-    try {
-        const data = JSON.parse(localStorage.getItem("transactions"));
-        return Array.isArray(data) ? data : [];
-    } catch (error) {
-        console.error("Could not read saved transactions:", error);
-        return [];
-    }
-}
+// Typing animation
+(function typing() {
+  const el = $("#typed"), words = CONFIG.roles;
+  let w = 0, c = 0, del = false;
+  (function tick() {
+    const word = words[w];
+    el.textContent = word.slice(0, c);
+    if (!del && c === word.length) { del = true; return setTimeout(tick, 1400); }
+    if (del && c === 0) { del = false; w = (w + 1) % words.length; }
+    c += del ? -1 : 1;
+    setTimeout(tick, del ? 45 : 90);
+  })();
+})();
 
-// ---------- LOAD + CLEAN SAVED DATA ----------
-let transactions = loadTransactions().map(function (item) {
-    return {
-        ...item,
-        id: item.id || generateId(),
-        amount: Number(item.amount) || 0,
-        date: item.date || new Date().toISOString()
-    };
+// Facts
+CONFIG.facts.forEach(f => {
+  const d = document.createElement("div");
+  d.className = "fact";
+  d.innerHTML = "<b></b><span></span>";
+  $("b", d).textContent = f.value;
+  $("span", d).textContent = f.label;
+  $("#facts").appendChild(d);
 });
 
-localStorage.setItem("transactions", JSON.stringify(transactions));
-
-const form = document.getElementById("transactionForm");
-const submitButton = form.querySelector("button");
-
-let editingId = null;
-
-function resetEditMode() {
-    editingId = null;
-    submitButton.textContent = "Add Transaction";
-}
-
-// ---------- ADD OR UPDATE ----------
-form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const description = document.getElementById("description").value.trim();
-    const amount = Number(document.getElementById("amount").value);
-    const type = document.getElementById("type").value;
-
-    if (!description || !Number.isFinite(amount) || amount <= 0) {
-        alert("Please enter valid transaction details.");
-        return;
-    }
-
-    const existing = editingId !== null
-        ? transactions.find(item => item.id === editingId)
-        : null;
-
-    if (existing) {
-        existing.description = description;
-        existing.amount = amount;
-        existing.type = type;
-    } else {
-        transactions.unshift({
-            id: generateId(),
-            description: description,
-            amount: amount,
-            type: type,
-            date: new Date().toISOString()
-        });
-    }
-
-    resetEditMode();
-    saveTransactions();
-    form.reset();
+// Projects + filter buttons
+const cats = ["All", ...new Set(CONFIG.projects.map(p => p.category))];
+cats.forEach((c, i) => {
+  const b = document.createElement("button");
+  b.className = "chip" + (i === 0 ? " on" : "");
+  b.textContent = c;
+  b.onclick = () => {
+    $$(".chip").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    $$(".card").forEach(card => card.classList.toggle("hide", c !== "All" && card.dataset.cat !== c));
+  };
+  $("#filters").appendChild(b);
 });
 
-// ---------- SAVE ----------
-function saveTransactions() {
-    localStorage.setItem("transactions", JSON.stringify(transactions));
-    updateDashboard();
+CONFIG.projects.forEach((p, i) => {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.dataset.cat = p.category;
+  card.style.animationDelay = (i * 0.08) + "s";
+  card.innerHTML =
+    '<div class="thumb"></div><div class="card-body"><span class="tag"></span><h3></h3><p></p></div>';
+  $(".tag", card).textContent = p.category;
+  $("h3", card).textContent = p.title;
+  $("p", card).textContent = p.text;
+
+  const thumb = $(".thumb", card);
+  if (p.image) {
+    const im = new Image();
+    im.src = p.image; im.alt = p.title; im.loading = "lazy";
+    im.onerror = () => { thumb.innerHTML = '<div class="ph">Image not found:<br>' + p.image + '</div>'; };
+    thumb.appendChild(im);
+  } else {
+    thumb.innerHTML = '<div class="ph">Your project image<br><small>set image in CONFIG.projects</small></div>';
+  }
+  if (p.link) {
+    const a = document.createElement("a");
+    a.className = "link"; a.href = p.link; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "View project →";
+    a.onclick = e => e.stopPropagation();
+    $(".card-body", card).appendChild(a);
+  }
+  card.onclick = () => openBox(p);
+  $("#projects").appendChild(card);
+});
+
+// Lightbox
+const box = $("#lightbox");
+function openBox(p) {
+  if (!p.image) return;
+  $("img", box).src = p.image;
+  $("#lbCaption").textContent = p.title;
+  box.classList.add("on");
 }
+box.onclick = () => box.classList.remove("on");
+document.addEventListener("keydown", e => { if (e.key === "Escape") box.classList.remove("on"); });
 
-// ---------- EDIT ----------
-function editTransaction(id) {
-    const transaction = transactions.find(item => item.id === id);
-    if (!transaction) return;
+// Skills
+CONFIG.skills.forEach(s => {
+  const d = document.createElement("div");
+  d.innerHTML = '<div class="skill-top"><span></span><span></span></div><div class="bar"><i></i></div>';
+  const [n, v] = $$("span", d);
+  n.textContent = s.name; v.textContent = s.level + "%";
+  $("I am able to do a lot in relation to technology", d).dataset.level = s.level;
+  $("I can develop websites ,I can also test the already made websites").appendChild(d);
+});
 
-    document.getElementById("description").value = transaction.description;
-    document.getElementById("amount").value = transaction.amount;
-    document.getElementById("type").value = transaction.type;
+// Contact list
+const c = CONFIG.contact, list = $("#contactList");
+function row(label, html) { list.insertAdjacentHTML("beforeend", "<li><span>" + label + "</span>" + html + "</li>"); }
+if (c.phone) row("Phone", '<a href="tel:0724249160' + c.phone.replace(/\s/g, "") + '">' + c.phone + "</a>");
+if (c.email) row("Email", '<a href="mailto:calebrono59@gmail.com' + c.email + '">' + c.email + "</a>");
+if (c.whatsapp) row("WhatsApp", '<a href="https://wa.me/' + c.whatsapp + '" target="_blank" rel="noopener">Chat with me</a>');
+if (c.instagram) row("Instagram", '<a href="' + c.instagram + '" target="_blank" rel="noopener">Follow me</a>');
 
-    editingId = id;
-    submitButton.textContent = "Update Transaction";
+// Contact form: opens the visitor's email app with the message filled in
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const body = d.get("message") + "\n\nFrom: " + d.get("name") + " (" + d.get("email") + ")";
+  location.href = "mailto:" + c.email + "?subject=" + encodeURIComponent("Message from " + d.get("name")) +
+    "&body=" + encodeURIComponent(body);
+  $("#msg").textContent = "Opening your email app...";
+});
 
-    form.scrollIntoView({ behavior: "smooth" });
+// Dark / light mode (remembered if the browser allows it)
+const root = document.documentElement, btn = $("#themeBtn");
+function setTheme(t) {
+  root.dataset.theme = t;
+  btn.textContent = t === "dark" ? "☀" : "☾";
+  try { localStorage.setItem("theme", t); } catch (e) {}
 }
+let saved = null;
+try { saved = localStorage.getItem("theme"); } catch (e) {}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+btn.onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
 
-// ---------- DELETE ----------
-function deleteTransaction(id) {
-    if (!confirm("Are you sure you want to delete this transaction?")) return;
-
-    transactions = transactions.filter(item => item.id !== id);
-
-    if (editingId === id) {
-        resetEditMode();
-        form.reset();
-    }
-
-    saveTransactions();
-}
-
-// ---------- DASHBOARD ----------
-function formatKsh(value) {
-    return "KSh " + value.toLocaleString("en-KE");
-}
-
-function updateDashboard() {
-    let income = 0;
-    let expense = 0;
-
-    transactions.forEach(function (item) {
-        if (item.type === "income") {
-            income += item.amount;
-        } else {
-            expense += item.amount;
-        }
-    });
-
-    document.getElementById("balance").textContent = formatKsh(income - expense);
-    document.getElementById("income").textContent = formatKsh(income);
-    document.getElementById("expense").textContent = formatKsh(expense);
-
-    const list = document.getElementById("transactionList");
-    list.innerHTML = "";
-
-    if (transactions.length === 0) {
-        list.textContent = "No transactions yet.";
-        return;
-    }
-
-    transactions.forEach(function (item) {
-        const row = document.createElement("div");
-        row.className = "transaction";
-
-        const details = document.createElement("div");
-
-        const title = document.createElement("strong");
-        title.textContent = item.description;
-
-        const meta = document.createElement("p");
-        meta.textContent = item.type + " | " +
-            new Date(item.date).toLocaleDateString("en-KE");
-
-        details.append(title, meta);
-
-        const actions = document.createElement("div");
-        actions.style.display = "flex";
-        actions.style.alignItems = "center";
-        actions.style.gap = "10px";
-
-        const value = document.createElement("strong");
-        value.className = item.type;
-        value.textContent = (item.type === "income" ? "+" : "-") +
-            " " + formatKsh(item.amount);
-
-        const editButton = document.createElement("button");
-        editButton.textContent = "Edit";
-        editButton.className = "edit-btn";
-        editButton.addEventListener("click", () => editTransaction(item.id));
-
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
-        deleteButton.className = "delete-btn";
-        deleteButton.addEventListener("click", () => deleteTransaction(item.id));
-
-        actions.append(value, editButton, deleteButton);
-        row.append(details, actions);
-        list.appendChild(row);
-    });
-}
-
-// ---------- START ----------
-updateDashboard();
+// Scroll reveal + skill bars
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  en.target.classList.add("in");
+  $$("i[data-level]", en.target).forEach(i => i.style.width = i.dataset.level + "%");
+  io.unobserve(en.target);
+}), { threshold: .15 });
+$$(".reveal").forEach(el => io.observe(el));
