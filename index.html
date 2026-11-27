@@ -3,107 +3,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CARL Adventures | Guided tours, hikes and camping</title>
-<meta name="description" content="CARL Adventures: guided tours, hikes, camping and outdoor experiences for tourists. Call or message us to book.">
+<title>My Portfolio</title>
+<meta name="description" content="My personal portfolio: about me, my work and how to contact me.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<nav id="nav">
-  <a class="logo" href="#top">C<span>A</span>R<span>L</span></a>
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#tours">Adventures</a></li>
-    <li><a href="#gallery">Photos</a></li>
-    <li><a href="#contact">Book</a></li>
-  </ul>
-  <a class="nav-call" data-phone-link href="#">Call us</a>
-</nav>
-
-<header class="hero" id="top">
-  <div class="hero-photo" id="heroPhoto"></div>
-  <div class="hero-inner">
-    <h1 class="name" aria-label="CARL Adventures"><span>C</span><span>A</span><span>R</span><span>L</span></h1>
-    <p class="sub">ADVENTURES</p>
-    <p class="tag">Hikes, game drives, camping and water trips with a local guide who knows the way.</p>
-    <div class="hero-cta">
-      <a class="btn main phone-pop" data-phone-link href="#"><span class="ring">📞</span> <span data-phone-text>Call us</span></a>
-      <a class="btn ghost phone-pop" href="#tours">See adventures</a>
-    </div>
-  </div>
-  <svg class="ridge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#10262A" opacity=".55" d="M0 120 L180 50 L300 100 L470 20 L640 110 L820 40 L1000 105 L1200 30 L1440 110 V160 H0Z"/>
-    <path fill="#FAFAF7" d="M0 150 L220 95 L380 135 L560 85 L760 140 L960 90 L1180 138 L1440 100 V160 H0Z"/>
-  </svg>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" id="brand">Your Name</a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme" id="themeBtn" aria-label="Switch light or dark mode">☾</button>
 </header>
 
-<section id="about">
-  <div class="wrap rv">
-    <h2>Meet your guide</h2>
-    <p class="lead" id="aboutText">Hi, I'm Carl. I run small-group adventures so visitors see the real place, not just the postcard. Tell us what you like, and we plan the day around you.We are 
-        so happy you being part of the adventure. We are here to make your experience memorable and enjoyable.
-    </p>
-    <div class="stats">
-      <div class="stat"><b data-count="500">0</b>happy travellers</div>
-      <div class="stat"><b data-count="40">0</b>trail and venue routes</div>
-      <div class="stat"><b data-count="8">0</b>years guiding</div>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="hello">Hello, I'm</p>
+    <h1 id="heroName">Your Name</h1>
+    <p class="role">I am a <span id="typed"></span><span class="cursor">|</span></p>
+    <p class="intro" id="heroIntro">A short sentence about what you do and who you help.</p>
+    <div class="cta">
+      <a class="btn main" href="#work">View my work</a>
+      <a class="btn" href="#contact">Contact me</a>
+    </div>
+  </div>
+  <!-- YOUR PHOTO: set the path in script.js (CONFIG.photo) -->
+  <div class="hero-photo">
+    <img id="profileImg" alt="Portrait of me" src="">
+    <div class="photo-fallback" id="photoFallback">Add your photo<br><small>CONFIG.photo in script.js</small></div>
+  </div>
+</section>
+<section id="about" class="section">
+  <div class="wrap reveal">
+    <h2>About me</h2>
+    <div class="about-grid">
+      <p id="aboutText">I am Caleb and am a web developer/designer.</p>
+      <div class="facts" id="facts"></div>
     </div>
   </div>
 </section>
 
-<section class="tours" id="tours">
+<!-- WORK -->
+<section id="work" class="section alt">
   <div class="wrap">
-    <h2 class="rv">Our adventures</h2>
-    <p class="lead rv">Pick one, or mix them into a multi-day trip.</p>
-    <div class="grid" id="tourGrid"></div>
+    <h2 class="reveal">Web Development</h2>
+    <div class="filters reveal" id="filters"></div>
+    <div class="projects" id="projects"></div>
   </div>
 </section>
 
-<section id="gallery">
-  <div class="wrap">
-    <div class="g-head rv">
-      <div>
-        <h2>Photos from the venue</h2>
-        <p>Click any photo to enlarge.</p>
-      </div>
-      <button class="btn main" id="addBtn" type="button">＋ Add photos</button>
-      <input type="file" id="fileIn" accept="image/*" multiple hidden>
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="wrap reveal">
+    <h2>My skill is that I can develop and test websites</h2>
+    <div class="skills" id="skillList"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact">
+  <div class="wrap reveal">
+    <h2>Let's work together</h2>
+    <p class="contact-lead">Send me a message and I will reply as soon as I can.</p>
+    <div class="contact-grid">
+      <ul class="contact-list" id="contactList"></ul>
+      <form id="form">
+        <label>Name <input name="name" required autocomplete="" value=""></label>
+        <label>Email <input name="email" type="email" required autocomplete="" value=""></label>
+        <label>Message <textarea name="message" rows="4" required></textarea></label>
+        <button class="btn main" type="submit">Send message</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
     </div>
-    <div class="gallery" id="gallery-grid"></div>
-    <p class="owner-tip">Owner tip: the Add photos button only previews photos on your screen. To make them permanent, put the files in the photos folder and list them in <code>CONFIG.gallery</code> in script.js.</p>
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="wrap cols">
-    <div>
-      <h2>Ready to go?</h2>
-      <p class="contact-intro">Call or message us and we will reply with dates and prices.</p>
-      <a class="big-phone reveal-pop" data-phone-link data-phone-text href="#">Call us</a>
-      <p class="wa-line"><a id="waLink" href="#">Chat on WhatsApp</a></p>
-      <p id="emailLine"></p>
-    </div>
-    <form id="bookForm">
-      <label>Your name<input name="name" required autocomplete="name"></label>
-      <label>Adventure
-        <select name="trip" id="tripSelect"></select>
-      </label>
-      <label>Number of people<input name="people" type="number" min="1" value="2" required></label>
-      <label>Preferred date<input name="date" type="date"></label>
-      <label>Message<textarea name="note" rows="3" placeholder="Anything we should know?"></textarea></label>
-      <button class="btn main" type="submit">Send on WhatsApp</button>
-      <p class="msg" id="formMsg" role="status"></p>
-    </form>
-  </div>
-</section>
+<footer>© <span id="year"></span> <span id="footName">Caleb Rono</span></footer>
 
-<footer>© <span id="yr"></span> <span data-biz></span>. All rights reserved.</footer>
-
-<a class="float-call" id="floatCall" data-phone-link href="#" aria-label="Call us">📞</a>
-<div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer"><button aria-label="Close">×</button><img alt=""></div>
+<!-- Image viewer -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Project viewer">
+  <button class="close" aria-label="Close">×</button>
+  <img alt="">
+  <p id="lbCaption"></p>
+</div>
 
 <script src="script.js"></script>
 </body>
